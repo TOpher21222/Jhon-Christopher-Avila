@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jhon Christopher Avila — IT Support Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0A2540;
+    --bg-card: #0F3057;
+    --bg-card-hover: #123a68;
+    --grid-line: rgba(255,255,255,0.07);
+    --border: rgba(255,255,255,0.14);
+    --text: #F4F7FA;
+    --text-dim: #9FB8D9;
+    --text-faint: #5D7A9E;
+    --accent: #FF8A3D;
+    --accent-dim: rgba(255,138,61,0.15);
+    --status: #4ADE80;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 40px 40px;
+    min-height:100vh;
+  }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:980px; margin:0 auto; padding:0 24px; }
+
+  /* corner bracket device — blueprint registration marks */
+  .bracket{ position:relative; }
+  .bracket::before, .bracket::after{
+    content:''; position:absolute; width:14px; height:14px;
+    border-color:var(--accent); opacity:0.55;
+  }
+  .bracket::before{ top:-1px; left:-1px; border-top:2px solid; border-left:2px solid; }
+  .bracket::after{ bottom:-1px; right:-1px; border-bottom:2px solid; border-right:2px solid; }
+
+  /* NAV */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,37,64,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; padding:16px 24px; max-width:980px; margin:0 auto; }
+  .nav-id{ font-family:var(--mono); font-size:13px; letter-spacing:0.05em; color:var(--text-dim); }
+  .nav-id b{ color:var(--text); }
+  .nav-links{ display:flex; gap:28px; font-family:var(--mono); font-size:12.5px; letter-spacing:0.06em; text-transform:uppercase; }
+  .nav-links a{ color:var(--text-dim); transition:color .15s; }
+  .nav-links a:hover, .nav-links a:focus-visible{ color:var(--accent); outline:none; }
+  @media (max-width:640px){ .nav-links{ display:none; } }
+
+  /* HERO — network schematic */
+  .hero{ padding:88px 0 64px; position:relative; }
+  .eyebrow{ font-family:var(--mono); font-size:12.5px; color:var(--status); letter-spacing:0.12em; text-transform:uppercase; display:flex; align-items:center; gap:8px; margin-bottom:20px; }
+  .dot{ width:7px; height:7px; border-radius:50%; background:var(--status); box-shadow:0 0 8px var(--status); animation:pulse 2s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:0.35; } }
+
+  h1.name{ font-family:var(--mono); font-weight:700; font-size:clamp(34px,6vw,58px); line-height:1.08; letter-spacing:-0.01em; }
+  .role{ font-family:var(--sans); font-size:clamp(17px,2.4vw,21px); color:var(--accent); font-weight:600; margin-top:10px; }
+  .tagline{ color:var(--text-dim); max-width:560px; margin-top:18px; font-size:15.5px; }
+
+  .hero-grid{ display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:center; margin-top:56px; }
+  @media (max-width:800px){ .hero-grid{ grid-template-columns:1fr; } }
+
+  /* topology diagram */
+  .topo{ position:relative; height:300px; }
+  .node{
+    position:absolute; font-family:var(--mono); font-size:12px; text-align:center;
+    background:var(--bg-card); border:1px solid var(--border); border-radius:6px;
+    padding:10px 14px; white-space:nowrap; z-index:2;
+  }
+  .node.core{ background:var(--accent); color:var(--bg); font-weight:700; border:none; padding:14px 20px; font-size:13px; }
+  .n1{ top:0; left:50%; transform:translateX(-50%); }
+  .n2{ top:38%; left:0; }
+  .n3{ top:38%; right:0; }
+  .n4{ bottom:6%; left:14%; }
+  .n5{ bottom:6%; right:14%; }
+  .core{ top:50%; left:50%; transform:translate(-50%,-50%); }
+  svg.links{ position:absolute; inset:0; width:100%; height:100%; z-index:1; }
+  svg.links line{ stroke:var(--text-faint); stroke-width:1.4; stroke-dasharray:4 4; }
+  svg.links .live{ stroke:var(--accent); stroke-dasharray:none; opacity:0.65; }
+
+  /* SECTION shell */
+  section{ padding:64px 0; border-top:1px solid var(--border); }
+  .sec-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:36px; }
+  .sec-num{ font-family:var(--mono); color:var(--accent); font-size:13px; }
+  .sec-title{ font-family:var(--mono); font-weight:700; font-size:clamp(22px,3.2vw,28px); }
+  .sec-sub{ color:var(--text-dim); font-size:14.5px; margin-top:-24px; margin-bottom:32px; max-width:600px; }
+
+  /* ABOUT */
+  .about-text{ max-width:680px; color:var(--text-dim); font-size:16px; }
+  .about-text strong{ color:var(--text); font-weight:600; }
+  .stat-row{ display:flex; gap:36px; margin-top:36px; flex-wrap:wrap; }
+  .stat{ font-family:var(--mono); }
+  .stat .num{ font-size:28px; font-weight:700; color:var(--accent); }
+  .stat .lbl{ font-size:12px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.08em; margin-top:2px; }
+
+  /* SKILLS */
+  .skill-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  @media (max-width:640px){ .skill-grid{ grid-template-columns:1fr; } }
+  .skill-card{ background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:22px; }
+  .skill-card h3{ font-family:var(--mono); font-size:13px; color:var(--accent); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:14px; }
+  .skill-card ul{ list-style:none; display:flex; flex-direction:column; gap:9px; }
+  .skill-card li{ font-size:14.5px; color:var(--text-dim); display:flex; gap:10px; align-items:flex-start; }
+  .skill-card li::before{ content:'▸'; color:var(--accent); flex-shrink:0; }
+
+  /* EXPERIENCE timeline */
+  .tl{ position:relative; padding-left:28px; }
+  .tl::before{ content:''; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:var(--border); }
+  .tl-item{ position:relative; margin-bottom:40px; }
+  .tl-item:last-child{ margin-bottom:0; }
+  .tl-item::before{ content:''; position:absolute; left:-28px; top:5px; width:9px; height:9px; border-radius:50%; background:var(--bg); border:2px solid var(--accent); }
+  .tl-meta{ font-family:var(--mono); font-size:12px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.05em; }
+  .tl-title{ font-size:17px; font-weight:600; margin-top:6px; }
+  .tl-org{ color:var(--accent); font-size:14px; margin-top:2px; }
+  .tl-desc{ color:var(--text-dim); font-size:14.5px; margin-top:10px; max-width:640px; }
+
+  /* CERT */
+  .cert-card{ background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:26px 28px; display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; }
+  .cert-title{ font-weight:600; font-size:16.5px; }
+  .cert-org{ color:var(--accent); font-family:var(--mono); font-size:12.5px; margin-top:6px; }
+  .cert-desc{ color:var(--text-dim); font-size:14px; margin-top:10px; max-width:500px; }
+  .cert-badge{ font-family:var(--mono); font-size:11px; color:var(--status); border:1px solid rgba(74,222,128,0.4); background:rgba(74,222,128,0.08); padding:5px 10px; border-radius:20px; white-space:nowrap; }
+  .edu-row{ margin-top:20px; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; padding-top:20px; border-top:1px solid var(--border); }
+  .edu-title{ font-weight:600; }
+  .edu-org{ color:var(--text-dim); font-size:14px; margin-top:4px; }
+  .edu-date{ font-family:var(--mono); font-size:12.5px; color:var(--text-faint); white-space:nowrap; }
+
+  /* CONTACT */
+  .contact-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  @media (max-width:700px){ .contact-grid{ grid-template-columns:1fr; } }
+  .contact-card{ background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:22px; transition:border-color .15s, transform .15s; }
+  .contact-card:hover, .contact-card:focus-visible{ border-color:var(--accent); transform:translateY(-2px); outline:none; }
+  .contact-lbl{ font-family:var(--mono); font-size:11px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.08em; }
+  .contact-val{ font-size:15.5px; margin-top:8px; font-weight:500; word-break:break-word; }
+
+  footer{ padding:36px 0; text-align:center; font-family:var(--mono); font-size:12px; color:var(--text-faint); border-top:1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-id"><b>JC.AVILA</b> // it_support</div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero" style="border-top:none;">
+    <div class="eyebrow"><span class="dot"></span>AVAILABLE FOR HIRE</div>
+    <h1 class="name">Jhon Christopher<br>Avila</h1>
+    <div class="role">IT Support Specialist</div>
+    <p class="tagline">I keep systems running — hardware, networks, servers, and security, kept online and accounted for. Based in Muntinlupa City, Philippines.</p>
+
+    <div class="hero-grid">
+      <div>
+        <p style="color:var(--text-dim); font-size:15px; max-width:460px;">
+          Hands-on IT professional supporting end-users across school and enterprise environments — from first-line troubleshooting to full system setup and CCTV network management.
+        </p>
+        <div class="stat-row">
+          <div class="stat"><div class="num">2+</div><div class="lbl">Years IT & Support Experience</div></div>
+          <div class="stat"><div class="num">NC II</div><div class="lbl">TESDA Certified</div></div>
+          <div class="stat"><div class="num">5</div><div class="lbl">Systems Managed Daily</div></div>
+        </div>
+      </div>
+      <div class="topo" aria-hidden="true">
+        <svg class="links" viewBox="0 0 300 300" preserveAspectRatio="none">
+          <line class="live" x1="150" y1="150" x2="150" y2="20"/>
+          <line class="live" x1="150" y1="150" x2="30" y2="115"/>
+          <line class="live" x1="150" y1="150" x2="270" y2="115"/>
+          <line x1="150" y1="150" x2="60" y2="275"/>
+          <line x1="150" y1="150" x2="240" y2="275"/>
+        </svg>
+        <div class="node core">JC</div>
+        <div class="node n1">Hardware</div>
+        <div class="node n2">Networking</div>
+        <div class="node n3">Servers</div>
+        <div class="node n4">CCTV / Security</div>
+        <div class="node n5">Systems</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="sec-head"><span class="sec-num">01</span><span class="sec-title">About</span></div>
+    <p class="about-text">
+      I'm an <strong>IT professional based in Muntinlupa City</strong> with hands-on experience keeping technology running for the people who depend on it — students, faculty, and customers alike. My work spans <strong>hardware and network troubleshooting</strong>, <strong>system installation and configuration</strong>, and <strong>CCTV and security systems management</strong>, backed by a Bachelor's degree in Information Technology and TESDA certification in Computer Systems Servicing.
+    </p>
+    <p class="about-text" style="margin-top:16px;">
+      Before IT support, I spent time in customer service — which shaped how I work now: clearly, patiently, and with the end-user's actual problem in mind, not just the technical symptom.
+    </p>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head"><span class="sec-num">02</span><span class="sec-title">Technical Skills</span></div>
+    <div class="skill-grid">
+      <div class="skill-card bracket">
+        <h3>Systems & OS</h3>
+        <ul>
+          <li>Windows 10 / 11 installation & configuration</li>
+          <li>Windows Server 2016 / 2019</li>
+          <li>Software installation & configuration</li>
+          <li>System monitoring & preventive maintenance</li>
+        </ul>
+      </div>
+      <div class="skill-card bracket">
+        <h3>Networking</h3>
+        <ul>
+          <li>Network & connectivity troubleshooting</li>
+          <li>Modem / server setup</li>
+          <li>Hardware, software & network diagnostics</li>
+        </ul>
+      </div>
+      <div class="skill-card bracket">
+        <h3>Security & CCTV</h3>
+        <ul>
+          <li>CCTV live monitoring & playback review</li>
+          <li>DVR installation & system access control</li>
+          <li>Event & equipment security setup</li>
+        </ul>
+      </div>
+      <div class="skill-card bracket">
+        <h3>Tools & Languages</h3>
+        <ul>
+          <li>Python, C++, HTML, MySQL (foundational)</li>
+          <li>Microsoft 365 / Office</li>
+          <li>Photo & video editing (Photoshop)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">Experience</span></div>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-meta">Mar 2025 — Apr 2026</div>
+        <div class="tl-title">IT Staff</div>
+        <div class="tl-org">South-East Asia Institute of Trade and Technology · Las Piñas City</div>
+        <p class="tl-desc">Provided daily technical support to students, faculty, and admin — troubleshooting desktops, laptops, internet, printers, scanners, and projectors. Installed operating systems across all units, managed the school's CCTV system end-to-end, and handled event IT/security setup.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-meta">Nov 2024 — Mar 2025</div>
+        <div class="tl-title">Advisor I, Customer Service</div>
+        <div class="tl-org">Concentrix CVG Philippines, Inc. · Alabang NorthGate</div>
+        <p class="tl-desc">Supported customers on billing, account, and basic technical concerns for a telecommunications account — built strong communication and structured, ticket-based problem-solving skills.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-meta">Feb 2024 — Apr 2024</div>
+        <div class="tl-title">Internship IT Staff (500 Hours)</div>
+        <div class="tl-org">Zoomanity · Makati City</div>
+        <p class="tl-desc">Supported front-end web design, printer/laptop/desktop assistance, and daily record maintenance using Excel. Used Photoshop for event and company design work.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-meta">2023</div>
+        <div class="tl-title">Office Staff</div>
+        <div class="tl-org">SPES Muntinlupa · Muntinlupa City</div>
+        <p class="tl-desc">Supported the engineering department on building permit applications — reviewing material specifications and encoding applicant documentation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="credentials">
+    <div class="sec-head"><span class="sec-num">04</span><span class="sec-title">Education & Credentials</span></div>
+
+    <div class="cert-card bracket">
+      <div>
+        <div class="cert-title">National Certificate II — Computer Systems Servicing</div>
+        <div class="cert-org">TESDA · Alabang, Philippines</div>
+        <p class="cert-desc">Certified in installing and configuring computer systems, setting up computer networks and servers, and maintaining/repairing computer systems and networks — plus foundational electronics, hand tools, and workplace professionalism competencies.</p>
+      </div>
+      <div class="cert-badge">CERTIFIED</div>
+    </div>
+
+    <div class="edu-row">
+      <div>
+        <div class="edu-title">Bachelor of Science in Information and Technology</div>
+        <div class="edu-org">Pamantasan ng Lungsod ng Muntinlupa · Muntinlupa City</div>
+      </div>
+      <div class="edu-date">2020 — 2024</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head"><span class="sec-num">05</span><span class="sec-title">Contact</span></div>
+    <div class="contact-grid">
+      <a class="contact-card bracket" href="mailto:avilatopher403@gmail.com">
+        <div class="contact-lbl">Email</div>
+        <div class="contact-val">avilatopher403@gmail.com</div>
+      </a>
+      <a class="contact-card bracket" href="tel:+639943543944">
+        <div class="contact-lbl">Phone</div>
+        <div class="contact-val">+63 994 354 3944</div>
+      </a>
+      <div class="contact-card bracket">
+        <div class="contact-lbl">Location</div>
+        <div class="contact-val">Muntinlupa City, PH</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  BUILT BY J.C. AVILA — LAST UPDATED 2026
+</footer>
+
+</body>
+</html>
